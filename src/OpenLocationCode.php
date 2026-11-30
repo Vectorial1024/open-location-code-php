@@ -404,17 +404,21 @@ final class OpenLocationCode implements Stringable
             return $longitude;
         }
 
-        // fmod() in PHP truncates, so the remainder has the same sign as the dividend.
+        // fmod() in PHP produces a remainder that has the same sign as the dividend.
         // Therefore, we can normalize any input longitude according to these steps:
-        // 1. Shift periodical [-180, 180) to become periodical [0, 360)
-        // 2. Apply fmod(?, 360) to remove the periodicity; this gives (-360, 360)
-        // 3. Shift it back; this gives (-540, 180)
-        // 4. Move values below -180 up by one circle to get [-180, 180)
-        $longitude = fmod($longitude + self::LONGITUDE_MAX, self::CIRCLE_DEG) - self::LONGITUDE_MAX;
+        // 1. Start with periodical [-360, 360)
+        // 2. Apply fmod(?, 360) to remove the periodicity; this gives [-360, 360)
+        // 3. Remember that fmod() can produce -0.0; do a simple +0.0 to remove it
+        // 4A. For [-360, -180), move up by one circle to become [0, 180)
+        // 4B. For [180, 360), move down by onw circle to become [-180, 0)
+        $longitude = fmod($longitude, self::CIRCLE_DEG) + 0.0;
         if ($longitude < -self::LONGITUDE_MAX) {
-            $longitude += self::CIRCLE_DEG;
+            return $longitude + self::CIRCLE_DEG;
+        } elseif ($longitude >= self::LONGITUDE_MAX) {
+            return $longitude - self::CIRCLE_DEG;
+        } else {
+            return $longitude;
         }
-        return $longitude;
     }
 
     /**
