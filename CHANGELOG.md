@@ -4,6 +4,10 @@ Note: you may refer to `README.md` for description of features.
 
 ## Dev (WIP)
 
+## 1.2.0 (2026-12-05)
+
+Major bugfix update, targeting previously-ambiguous edge cases.
+
 - Fixed decoding of OLC with more than 10 digits: the grid digits were read as pair digits (https://github.com/Vectorial1024/open-location-code-php/pull/7).
 - Fixed validity of OLC not checking for maximum code length
 - Fixed normalization of longitudes below -180, which also broke `recover()` near the antimeridian (https://github.com/Vectorial1024/open-location-code-php/issues/8)
