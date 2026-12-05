@@ -7,6 +7,8 @@ namespace Vectorial1024\OpenLocationCodePhp;
  * 
  * The coordinates include the latitude and longitude of the lower left and upper right corners
  * and the center of the bounding box for the area the code represents.
+ *
+ * Note: this class is not intended to be instantiated outside the Open Location Code package.
  */
 readonly class CodeArea
 {
